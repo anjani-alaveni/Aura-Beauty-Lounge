@@ -1,0 +1,234 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <title>Aura Beauty Lounge</title>
+
+ <link rel="stylesheet" href="{% static 'parlourcss/style.css' %}">
+ <script src="{% static 'parlourapp/js/script.js' %}"></script>
+</head>
+
+<body>
+
+ <!-- Navigation -->
+ <nav class="navbar">
+  <div class="logo">Aura Beauty Lounge</div>
+
+  <div class="nav-links">
+   <a href="#home">Home</a>
+   <a href="#services">Services</a>
+   <a href="#booking">Booking</a>
+   <a href="#about">About Us</a>
+   <a href="#contact">Contact Us</a>
+  </div>
+ </nav>
+
+ <!-- Home Section -->
+ <section id="home" class="hero">
+
+  <img src="{% static 'parlourcss/images/image.png' %}" alt="Beauty Parlour">
+
+  <div class="hero-content">
+   <h1>Glow From Within</h1>
+
+   <p>
+    Premium skincare, facials and wellness treatments
+   </p>
+
+   <a href="#booking" class="btn">
+    Book Your Slot
+   </a>
+  </div>
+
+ </section>
+
+ <!-- Services Section -->
+ <section id="services" class="section">
+
+  <h2 class="section-title">Our Services</h2>
+
+  <div class="service-grid">
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/hair.jpg' %}" alt="Hair Salon">
+
+    <h3>Hair Salon</h3>
+
+    <p>
+     Get a fresh new look with trendy haircuts,
+     styles and colours.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/skintreatment.png' %}" alt="Skin Treatment">
+
+    <h3>Skin Treatment</h3>
+
+    <p>
+     Pamper your skin with exclusive and
+     rejuvenating treatments.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/threading.png' %}" alt="Eyebrow and Eyelash Services">
+
+    <h3>Eyebrow & Eyelash</h3>
+
+    <p>
+     Enhance your natural beauty with shaped
+     brows and stunning lashes.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/hairspa.png' %}" alt="Head Spa">
+
+    <h3>Head Spa</h3>
+
+    <p>
+     Relaxing head spa therapy for scalp health,
+     stress relief and rejuvenation.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/manicure.png' %}" alt="Manicure">
+
+    <h3>Manicure</h3>
+
+    <p>
+     Enhance the beauty of your hands with
+     premium nail care and treatments.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/pedicure.jpg' %}" alt="Pedicure">
+
+    <h3>Pedicure</h3>
+
+    <p>
+     Relax and rejuvenate your feet with
+     refreshing foot and nail care.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/waxing.png' %}" alt="Waxing">
+
+    <h3>Waxing</h3>
+
+    <p>
+     Enjoy smooth skin with hygienic and
+     professional waxing services.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+   <div class="service-card">
+    <img src="{% static 'parlourcss/images/bridalmakeup.png' %}" alt="Bridal Makeup">
+
+    <h3>Bridal Makeup</h3>
+
+    <p>
+     Glow like a star on your special day
+     with our professional bridal makeup.
+    </p>
+
+    <a href="#booking" class="btn">Book Now</a>
+   </div>
+
+  </div>
+ </section>
+
+ <!-- Booking Section -->
+ <section id="booking" class="section booking-section">
+
+  <h2 class="section-title">Book Your Appointment</h2>
+
+  <p class="section-description">
+   Fill in your details to reserve your beauty appointment.
+  </p>
+
+  {% if messages %}
+    {% for message in messages %}
+        <div class="{% if message.tags == 'success' %}success-message{% elif message.tags == 'error' %}error-message{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+  <form class="book_appointment" method="POST" action="{% url 'booking' %}">
+
+   {% csrf_token %}
+
+   {{ form.as_p }}
+
+   <button type="submit" class="btn">
+    Confirm Booking
+   </button>
+
+  </form>
+
+ </section>
+
+ <!-- About Section -->
+ <section id="about" class="section">
+
+  <h2 class="section-title">About Us</h2>
+
+  <p class="section-description">
+   Welcome to Aura Beauty Lounge. We provide professional
+   beauty, skincare, haircare and wellness services in a
+   comfortable and relaxing environment.where you can enjoy professional beauty services designed to enhance your natural beauty. <br>
+   From hair care and skincare to relaxing spa treatments, we aim to make every visit a refreshing experience. <br> <br>
+
+   Discover Your Beauty. Reveal Your Glow.
+    <br><br>
+   We Open: <br>
+   MON-SUN
+   9:00 AM -11:00 PM
+  </p>
+ </section>
+
+ <!-- Contact Section -->
+ <section id="contact" class="section contact-section">
+
+  <h2 class="section-title">Contact Us</h2>
+
+  <p>934576876</p>
+  <p>auralounge@gmail.com</p>
+  <p>kphb,road no:2,Street no:1,hyderabad,Telangana</p>
+  <p>Working Hours: 9:00 AM - 11:00 PM</p>
+
+ </section>
+<button id="topButton" title="Back to top">↑</button>
+
+ <script src="{% static 'parlourapp/js/script.js' %}"></script>
+ <footer>
+  <p>&copy; Aura Beauty Lounge. All rights reserved.</p>
+ </footer>
+
+</body>
+
+</html>
